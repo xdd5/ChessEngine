@@ -71,7 +71,7 @@ uint64_t initKingAttack(int square){
 }
 
 
-uint64_t initingRookAttack(int square, uint64_t blockers){
+uint64_t initingRookAttacks(int square, uint64_t blockers){
     uint64_t attacks = 0ULL;
     int x = square % 8;
     int y = square / 8;

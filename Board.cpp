@@ -119,7 +119,28 @@ struct Board{
         }
         updateOccupied();
      }
-    
+    bool isAttacked(int square, Color attackerColor) const {
+        if(attackerColor = WHITE){
+            if(pawnAttacks[BLACK][square] & bitboards[WHITE_PAWN]) return true;
+        } else {
+            if(pawnAttacks[WHITE][square] & bitboards[BLACK_PAWN]) return true;
+        }
+
+        Piece knight = (attackerColor == WHITE) ? WHITE_KNIGHT : BLACK_KNIGHT;
+        Piece king   = (attackerColor == WHITE) ? WHITE_KING   : BLACK_KING;
+        Piece rook   = (attackerColor == WHITE) ? WHITE_ROOK   : BLACK_ROOK;
+        Piece bishop = (attackerColor == WHITE) ? WHITE_BISHOP : BLACK_BISHOP;
+        Piece queen  = (attackerColor == WHITE) ? WHITE_QUEEN  : BLACK_QUEEN;
+
+        if (knightsAttacks[square] & bitboards[knight]) return true;
+        if (kingAttacks[square]    & bitboards[king])   return true;
+
+        if (initingRookAttack(square, occupied[BOTH])   & (bitboards[rook] | bitboards[queen]))   return true;
+        if (initingBishopAttack(square, occupied[BOTH]) & (bitboards[bishop] | bitboards[queen])) return true;
+
+        return false;
+
+    }
 };
 
 
